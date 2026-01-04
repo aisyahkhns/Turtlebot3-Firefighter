@@ -1,0 +1,29 @@
+<launch>
+  <!-- TurtleBot3 model -->
+  <arg name="model" default="$(env TURTLEBOT3_MODEL)" />
+
+  <!-- move_base only (NO AMCL) -->
+  <node pkg="move_base" type="move_base" name="move_base" output="screen">
+
+    <!-- Costmap parameters -->
+    <rosparam file="$(find turtlebot3_navigation)/param/costmap_common_params_$(arg model).yaml"
+              command="load" ns="global_costmap"/>
+
+    <rosparam file="$(find turtlebot3_navigation)/param/costmap_common_params_$(arg model).yaml"
+              command="load" ns="local_costmap"/>
+
+    <rosparam file="$(find turtlebot3_navigation)/param/global_costmap_params.yaml"
+              command="load"/>
+
+    <rosparam file="$(find turtlebot3_navigation)/param/local_costmap_params.yaml"
+              command="load"/>
+
+    <!-- Planner -->
+    <rosparam file="$(find turtlebot3_navigation)/param/move_base_params.yaml"
+              command="load"/>
+
+    <rosparam file="$(find turtlebot3_navigation)/param/dwa_local_planner_params_$(arg model).yaml"
+              command="load"/>
+
+  </node>
+</launch>
